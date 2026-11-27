@@ -1,1 +1,126 @@
-<p>notes works!</p>
+<div class="sticky-desktop">
+  <section class="notes-window" aria-label="Lista de notas">
+    <header class="window-toolbar">
+      <button class="toolbar-button add-button" type="button" (click)="newNote()" aria-label="Criar nota">+</button>
+      <div class="toolbar-right">
+        <button class="toolbar-button settings-button" type="button" aria-label="Configurações" title="Configurações">⚙</button>
+        <button class="toolbar-button close-list-button" type="button" aria-label="Fechar lista">×</button>
+      </div>
+    </header>
+
+    <h1>Notas Autoadesivas</h1>
+
+    <div class="search-field">
+      <input type="search" placeholder="Pesquisar..." aria-label="Pesquisar notas" [(ngModel)]="searchText" />
+      <span class="search-symbol" aria-hidden="true">⌕</span>
+    </div>
+
+    <div class="notes-list">
+      @for (note of filteredNotes; track note.id) {
+        <button
+          type="button"
+          class="note-list-item"
+          [class.yellow-note]="note.color === 'yellow'"
+          [class.purple-note]="note.color === 'purple'"
+          [class.blue-note]="note.color === 'blue'"
+          [class.active-note]="selectedNote?.id === note.id"
+          (click)="openNote(note)"
+        >
+          <span class="list-note-title">{{ note.title || 'Nota sem título' }}</span>
+          <span class="list-note-date">{{ reminderText(note) }}</span>
+          @if (note.reminder) {
+            <span class="list-note-bell" title="Nota com lembrete">♧</span>
+          }
+        </button>
+      } @empty {
+        <p class="empty-notes">Nenhuma nota encontrada.</p>
+      }
+    </div>
+  </section>
+
+
+  @if (selectedNote) {
+    <section
+      class="sticky-note"
+      [class.yellow-note]="selectedNote.color === 'yellow'"
+      [class.purple-note]="selectedNote.color === 'purple'"
+      [class.blue-note]="selectedNote.color === 'blue'"
+      aria-label="Nota aberta"
+    >
+      <header class="sticky-toolbar">
+        <span class="note-window-label">Nota</span>
+        <div class="note-toolbar-actions">
+          <button class="toolbar-button reminder-trigger" type="button" (click)="toggleReminderPanel()" title="Configurar lembrete" aria-label="Configurar lembrete">♧</button>
+          <button class="toolbar-button close-note-button" type="button" (click)="closeNote()" aria-label="Fechar nota">×</button>
+        </div>
+      </header>
+
+      <input
+        class="sticky-title"
+        type="text"
+        placeholder="Título da nota"
+        aria-label="Título da nota"
+        [(ngModel)]="selectedNote.title"
+        (ngModelChange)="saveNote()"
+      />
+      <textarea
+        class="sticky-content"
+        placeholder="Escreva uma anotação..."
+        aria-label="Conteúdo da nota"
+        [(ngModel)]="selectedNote.content"
+        (ngModelChange)="saveNote()"
+      ></textarea>
+
+      @if (selectedNote.reminder) {
+        <div class="reminder-summary">
+          <span class="reminder-summary-icon">♧</span>
+          <span>{{ reminderText(selectedNote) }}</span>
+        </div>
+      }
+
+      @if (reminderPanelOpen) {
+        <section class="reminder-panel" aria-label="Configuração de lembrete">
+          <h2>Lembrete</h2>
+          <label for="reminder-date">Data</label>
+          <input id="reminder-date" type="date" [(ngModel)]="reminderDate" />
+          <label for="reminder-time">Horário</label>
+          <input id="reminder-time" type="time" [(ngModel)]="reminderTime" />
+          <div class="reminder-actions">
+            @if (selectedNote.reminder) {
+              <button type="button" class="clear-reminder" (click)="clearReminder()">Remover</button>
+            }
+            <button type="button" class="save-reminder" (click)="saveReminder()">Salvar lembrete</button>
+          </div>
+        </section>
+      }
+
+
+      <footer class="sticky-footer">
+        <span>Última edição: {{ selectedNote.updatedAt }}</span>
+        <button type="button" class="delete-note" (click)="deleteNote()">Excluir</button>
+      </footer>
+    </section>
+  } @else {
+    <div class="no-note-selected">
+      <span>Selecione uma nota ou crie uma nova.</span>
+    </div>
+  }
+
+
+  @if (alarmVisible) {
+    <section class="alarm-window" role="alertdialog" aria-label="Lembrete">
+      <header class="alarm-header">
+        <span class="alarm-heading"><span class="bell-icon">♧</span> Lembrete</span>
+        <button type="button" class="toolbar-button alarm-close" (click)="dismissAlarm()" aria-label="Fechar lembrete">×</button>
+      </header>
+      <h2>{{ alarmTitle }}</h2>
+      <div class="alarm-details">
+        <div class="alarm-detail-row"><span class="calendar-icon">▦</span><span>{{ alarmDateLabel }}</span></div>
+        <div class="alarm-detail-row"><span class="clock-icon">◷</span><span>{{ alarmTimeLabel }}</span></div>
+      </div>
+      <div class="alarm-divider"></div>
+      <p class="alarm-message">{{ alarmMessage }}</p>
+      <button type="button" class="alarm-dismiss" (click)="dismissAlarm()">Entendido</button>
+    </section>
+  }
+</div>

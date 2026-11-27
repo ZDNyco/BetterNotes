@@ -1,0 +1,235 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #29272b;
+}
+
+* { box-sizing: border-box; }
+button, input, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+
+.sticky-desktop {
+  min-height: 100vh;
+  padding: 30px 36px;
+  display: flex;
+  align-items: flex-start;
+  gap: 42px;
+  overflow: auto;
+  background-color: #4d1688;
+  background-image:
+    radial-gradient(circle at 8% 8%, #cf00d8 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 12%, #f22ac5 0 7px, transparent 8px),
+    radial-gradient(circle at 20% 80%, #ff38b8 0 5px, transparent 6px),
+    radial-gradient(circle at 70% 72%, #f49d40 0 5px, transparent 6px),
+    linear-gradient(135deg, #5420a4 0%, #9822be 45%, #25165f 100%);
+  position: relative;
+}
+
+.sticky-desktop::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .35;
+  background: repeating-linear-gradient(132deg, transparent 0 110px, #ff45d3 112px 115px, transparent 117px 250px);
+}
+
+.notes-window {
+  position: relative;
+  z-index: 1;
+  width: 360px;
+  min-height: min(650px, calc(100vh - 60px));
+  flex: 0 0 360px;
+  background: #fff;
+  padding: 17px 18px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.24);
+}
+.window-toolbar, .sticky-toolbar, .alarm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-right, .note-toolbar-actions { display: flex; align-items: center; gap: 6px; }
+.toolbar-button {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: transparent;
+  color: #68666b;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  font-size: 23px;
+  line-height: 1;
+  border-radius: 3px;
+}
+.toolbar-button:hover { background: rgba(0,0,0,.07); color: #222; }
+.add-button { font-size: 29px; font-weight: 300; justify-content: flex-start; padding-left: 2px; }
+.settings-button { font-size: 20px; }
+.close-list-button, .close-note-button { font-size: 27px; font-weight: 300; }
+.notes-window h1 {
+  margin: 8px 0 16px;
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 650;
+  color: #222;
+}
+.search-field {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 9px;
+  background: #f1f1f1;
+  border: 1px solid #e8e8e8;
+  margin-bottom: 14px;
+}
+.search-field:focus-within { border-color: #b5a0d3; background: #f8f6fa; }
+.search-field input {
+  width: 100%; min-width: 0; border: 0; outline: 0; background: transparent;
+  font-size: 14px; color: #333;
+}
+.search-field input::placeholder { color: #7d7b80; }
+.search-symbol { font-size: 25px; color: #777; line-height: 1; transform: rotate(-20deg); }
+.notes-list { display: flex; flex-direction: column; gap: 10px; }
+.note-list-item {
+  position: relative;
+  width: 100%;
+  min-height: 90px;
+  padding: 15px 13px 12px;
+  border: 0;
+  border-radius: 0;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  transition: filter .15s ease;
+}
+.note-list-item:hover { filter: brightness(.98); }
+.note-list-item.active-note { box-shadow: inset 0 0 0 1px rgba(0,0,0,.10); }
+.note-list-item::after, .sticky-note::after, .alarm-window::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0 0 17px 17px;
+  border-color: transparent transparent rgba(0,0,0,.10) transparent;
+}
+.yellow-note { background: #fff2b6; }
+.purple-note { background: #eadbff; }
+.blue-note { background: #d9edff; }
+.list-note-title { font-size: 15px; line-height: 1.35; color: #29272b; padding-right: 22px; }
+.list-note-date { font-size: 13px; color: #6e6b6b; }
+.list-note-bell { position: absolute; top: 13px; right: 14px; color: #777; font-size: 17px; }
+.empty-notes { color: #777; font-size: 14px; padding: 12px 4px; }
+.sticky-note {
+  position: relative;
+  z-index: 1;
+  width: 340px;
+  min-height: 360px;
+  flex: 0 0 340px;
+  padding: 17px 20px 15px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 5px 22px rgba(0,0,0,.25);
+}
+.note-window-label { font-size: 14px; color: #6a6554; }
+.reminder-trigger { font-size: 20px; }
+.sticky-title {
+  width: 100%;
+  padding: 20px 0 10px;
+  font-size: 24px;
+  font-weight: 650;
+  color: #282624;
+  border: 0;
+  outline: 0;
+  background: transparent;
+}
+.sticky-title::placeholder { color: #827a68; }
+.sticky-content {
+  width: 100%;
+  flex: 1;
+  min-height: 140px;
+  padding: 8px 0;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  background: transparent;
+  color: #36332d;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.sticky-content::placeholder { color: #817965; }
+.reminder-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #6b6046;
+  padding: 7px 0;
+}
+.reminder-summary-icon { font-size: 17px; }
+.sticky-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 14px;
+  margin-top: auto;
+  font-size: 11px;
+  color: #817966;
+}
+.delete-note { border: 0; background: transparent; color: #805047; cursor: pointer; padding: 4px 7px; }
+.delete-note:hover { text-decoration: underline; }
+.reminder-panel {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px;
+  margin: 10px 0 12px;
+  background: rgba(255,255,255,.52);
+  border: 1px solid rgba(120,100,50,.18);
+}
+.reminder-panel h2 { font-size: 16px; margin: 0 0 2px; }
+.reminder-panel label { font-size: 12px; color: #655d4d; }
+.reminder-panel input { width: 100%; padding: 7px; border: 1px solid #d6c78b; background: #fffdf4; color: #333; }
+.reminder-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.clear-reminder, .save-reminder { border: 0; padding: 8px 10px; cursor: pointer; font-size: 12px; }
+.clear-reminder { background: #ece7d5; color: #514b3c; }
+.save-reminder { background: #d5baff; color: #302443; }
+.no-note-selected { position: relative; z-index: 1; color: #fff; padding: 22px; font-size: 15px; text-shadow: 0 1px 2px rgba(0,0,0,.2); }
+.alarm-window {
+  position: fixed;
+  right: 34px;
+  bottom: 32px;
+  z-index: 20;
+  width: 350px;
+  min-height: 345px;
+  padding: 22px 25px;
+  background: #fff6c9;
+  color: #292721;
+  box-shadow: 0 8px 26px rgba(0,0,0,.28);
+}
+.alarm-heading { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #5b574d; }
+.bell-icon { font-size: 20px; }
+.alarm-close { font-size: 27px; }
+.alarm-window h2 { margin: 24px 0 25px; font-size: 25px; line-height: 1.25; font-weight: 650; }
+.alarm-details { display: flex; flex-direction: column; gap: 15px; }
+.alarm-detail-row { display: flex; align-items: center; gap: 14px; font-size: 18px; }
+.calendar-icon, .clock-icon { width: 25px; color: #686252; font-size: 23px; text-align: center; }
+.alarm-divider { border-top: 1px solid #d5c98e; margin: 25px 0 20px; }
+.alarm-message { font-size: 15px; line-height: 1.5; margin: 0; white-space: pre-wrap; }
+.alarm-dismiss { display: block; margin: 24px 0 0 auto; padding: 12px 24px; border: 0; background: #d5baff; color: #342644; cursor: pointer; }
+.alarm-dismiss:hover { background: #c6a5f1; }
+@media (max-width: 760px) {
+  .sticky-desktop { padding: 18px; flex-direction: column; gap: 18px; }
+  .notes-window, .sticky-note { width: min(100%, 440px); min-height: auto; flex: 0 0 auto; }
+  .sticky-note { min-height: 330px; }
+  .alarm-window { width: calc(100vw - 30px); right: 15px; bottom: 15px; }
+}
